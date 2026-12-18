@@ -29,7 +29,7 @@ button{font-family:inherit;cursor:pointer}
 <h1>⭐ 星座・血液型<br>週間運勢アプリ 無料版 ⭐</h1>
 
 <div id="choose">
-<p class="sub">星座と血液型を選んでください。<br>日曜日から土曜日までの1週間の運勢を占います。<br>一度選ぶと、この端末に保存されます。次回からは、開くだけで今週の運勢が見られます。</p>
+<p class="sub">星座と血液型を選んでください。<br>日曜日から土曜日までの1週間の運勢を占います。<br>前回選んだ内容はこの端末に保存されます。次回からは、選んだ状態で表示されるので、ボタンを押すだけで今週の運勢が見られます。</p>
 <h2>1. あなたの星座</h2>
 <p>※星座の下の日付は誕生日の目安です。ご自身の誕生日にあてはまる星座を押してください。</p>
 <div class="grid" id="zodiacs"></div>
@@ -83,7 +83,7 @@ function show(){
   const r=seedRand(seed);
   const pick=a=>a[Math.floor(r()*a.length)];
   const score=()=>3+Math.floor(r()*3);
-  $("title").textContent=(weekOffset===0?"今週":"来週")+"の運勢<br>".replace("<br>","")+" "+Z[z][0]+"・"+B[b];
+  $("title").textContent=(weekOffset===0?"今週":"来週")+"の運勢 "+Z[z][0]+"・"+B[b];
   $("range").textContent=fmt(sun)+"（日）〜 "+fmt(sat)+"（土）";
   const label=weekOffset===0?"▶▶ 来週の運勢を見る ◀◀":"◀◀ 今週の運勢に戻る ▶▶";
   $("nextBtn").textContent=label;$("nextBtnTop").textContent=label;
@@ -105,5 +105,6 @@ $("goBtn").onclick=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({z:z,b:
 function toggle(){weekOffset=weekOffset===0?1:0;show()}
 $("nextBtn").onclick=toggle;$("nextBtnTop").onclick=toggle;
 $("backBtn").onclick=()=>{applySaved(loadSaved());$("result").classList.add("hidden");$("nextBtn").classList.add("hidden");$("choose").classList.remove("hidden");window.scrollTo(0,0)};
-(function(){const s=loadSaved();if(!s)return;applySaved(s);weekOffset=0;$("choose").classList.add("hidden");$("result").classList.remove("hidden");$("nextBtn").classList.remove("hidden");show()})();
+/* 開いたときは必ず星座・血液型の選択画面を最初に表示。前回の選択は入った状態で出る */
+(function(){const s=loadSaved();if(!s)return;applySaved(s)})();
 </script></body></html>
