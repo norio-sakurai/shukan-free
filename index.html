@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星座・血液型 週間運勢 無料版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#141033,#2a1a5e);color:#fff;font-size:17px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+h1{font-size:28px;text-align:center;line-height:1.4}h2{font-size:22px;margin:28px 0 10px}
+.sub{text-align:center;color:#d8d0ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-family:inherit;cursor:pointer}
+.sel{min-height:64px;font-size:19px;font-weight:bold;border-radius:14px;border:2px solid #8f7bff;background:#241a52;color:#fff;padding:10px}
+.sel small{display:block;font-size:14px;font-weight:normal;color:#cfc6ff}
+.sel.on{background:#ffd54d;color:#2a1a00;border-color:#fff}.sel.on small{color:#5a4300}
+.blood{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go{width:100%;min-height:72px;margin-top:26px;font-size:23px;font-weight:bold;border:none;border-radius:16px;background:linear-gradient(90deg,#ff9d00,#ffd54d);color:#2a1a00}
+.go:disabled{opacity:.45}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;margin:14px 0}
+.stars{color:#ffd54d;font-size:24px;letter-spacing:2px}
+.today{background:#ff5a8a;color:#fff;font-weight:bold;border-radius:999px;padding:2px 12px;font-size:15px}
+#nextBtn{position:fixed;left:12px;right:12px;bottom:14px;z-index:999;min-height:78px;font-size:24px;font-weight:bold;border:4px solid #fff;border-radius:18px;background:linear-gradient(90deg,#ff7a00,#ffd54d,#ff7a00);color:#2a1a00;box-shadow:0 6px 24px rgba(0,0,0,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.bigbtn{width:100%;min-height:78px;font-size:24px;font-weight:bold;border:4px solid #fff;border-radius:18px;background:linear-gradient(90deg,#ff7a00,#ffd54d,#ff7a00);color:#2a1a00;margin:16px 0 6px}
+.note{text-align:center;font-size:15px;color:#ffe9a8;margin:0 0 10px}
+.back{width:100%;min-height:60px;font-size:19px;font-weight:bold;border-radius:14px;border:2px solid #8f7bff;background:transparent;color:#fff;margin-top:20px}
+.offer{background:#fff;color:#222;border-radius:16px;padding:18px;margin-top:30px}
+.hidden{display:none}
+</style></head><body><div class="wrap">
+<h1>⭐ 星座・血液型<br>週間運勢アプリ 無料版 ⭐</h1>
+
+<div id="choose">
+<p class="sub">星座と血液型を選んでください。<br>日曜日から土曜日までの1週間の運勢を占います。<br>一度選ぶと、この端末に保存されます。次回からは、開くだけで今週の運勢が見られます。</p>
+<h2>1. あなたの星座</h2>
+<p>※星座の下の日付は誕生日の目安です。ご自身の誕生日にあてはまる星座を押してください。</p>
+<div class="grid" id="zodiacs"></div>
+<h2>2. 血液型</h2>
+<div class="blood" id="bloods"></div>
+<button class="go" id="goBtn" disabled>今週の運勢を見る</button>
+</div>
+
+<div id="result" class="hidden">
+<h2 id="title" style="text-align:center;font-size:26px"></h2>
+<p class="sub" id="range"></p>
+<button class="bigbtn" id="nextBtnTop">▶▶ 来週の運勢を見る ◀◀</button>
+<p class="note">↑ 押すと来週の日曜〜土曜の運勢が見られます ↑</p>
+<div id="weekly"></div>
+<div id="days"></div>
+<button class="back" id="backBtn">星座・血液型を変更する</button>
+</div>
+
+<div class="offer"><b>SPECIAL OFFER</b><h2 style="margin-top:6px">もっと詳しく占いたい方へ</h2>
+<p>星座と血液型から、2027年の投資の好機と、くじ運・勝負運を読み解く「2027年 投資・くじ運占い」をご用意しています。</p>
+<p><b>2027年 投資・くじ運占い</b><br>コツコツ積立・短期売買・宝くじ・リスク管理の4つの視点と、季節ごとの流れまで</p>
+<p><b>1本 300円</b><br>購入後、専用URLでご利用いただけます。</p>
+<p>※有料版の販売ページはnoteで公開予定です。</p></div>
+</div>
+
+<button id="nextBtn" class="hidden">▶▶ 来週の運勢を見る ◀◀</button>
+
+<script>
+const Z=[["牡羊座","3/21〜4/19"],["牡牛座","4/20〜5/20"],["双子座","5/21〜6/21"],["蟹座","6/22〜7/22"],["獅子座","7/23〜8/22"],["乙女座","8/23〜9/22"],["天秤座","9/23〜10/23"],["蠍座","10/24〜11/22"],["射手座","11/23〜12/21"],["山羊座","12/22〜1/19"],["水瓶座","1/20〜2/18"],["魚座","2/19〜3/20"]];
+const B=["A型","B型","O型","AB型"];
+let z=null,b=null,weekOffset=0;
+const SAVE_KEY="uranai_shukan_profile_v1";
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));return(s&&Number.isInteger(s.z)&&Number.isInteger(s.b)&&s.z>=0&&s.z<12&&s.b>=0&&s.b<4)?s:null}catch(e){return null}}
+function applySaved(s){z=s?s.z:null;b=s?s.b:null;document.querySelectorAll("#zodiacs .sel").forEach((e,i)=>e.classList.toggle("on",i===z));document.querySelectorAll("#bloods .sel").forEach((e,i)=>e.classList.toggle("on",i===b));check()}
+const $=id=>document.getElementById(id);
+Z.forEach((v,i)=>{let btn=document.createElement("button");btn.className="sel";btn.innerHTML=v[0]+"<small>"+v[1]+"</small>";btn.onclick=()=>{z=i;document.querySelectorAll("#zodiacs .sel").forEach(e=>e.classList.remove("on"));btn.classList.add("on");check()};$("zodiacs").appendChild(btn)});
+B.forEach((v,i)=>{let btn=document.createElement("button");btn.className="sel";btn.textContent=v;btn.onclick=()=>{b=i;document.querySelectorAll("#bloods .sel").forEach(e=>e.classList.remove("on"));btn.classList.add("on");check()};$("bloods").appendChild(btn)});
+function check(){$("goBtn").disabled=!(z!==null&&b!==null)}
+function seedRand(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function sunday(offset){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay()+offset*7);return d}
+const msgs=["新しい流れが入ってくる週です。気になっていたことに一歩踏み出すと吉。","人との会話からヒントがもらえる週です。聞き役に回ると運が開けます。","無理をせず整える週です。片付けや見直しが次の幸運を呼びます。","挑戦が実を結びやすい週です。遠慮せず声を出してみましょう。","お金や物の扱いを見直すと良い週です。小さな節約が大きな安心に。","心がほっとする出来事がありそうです。好きな時間を大切に。","予定を詰め込みすぎないのがコツ。余白が幸運の入り口になります。","家族や身近な人への一言が、思った以上に喜ばれる週です。"];
+const dayMsgs=["朝のひらめきをメモしておくと役立ちます。","笑顔で挨拶すると良い縁が近づきます。","少し早めの行動が運を味方につけます。","好きな音楽で気分を整えると吉。","買い物は必要なものだけに絞ると金運アップ。","連絡を待つより、自分から一言送ると吉。","ゆっくり休む時間を作ると翌日が軽くなります。","小さな親切が巡って返ってくる日です。"];
+const colors=["金色","水色","ピンク","緑","白","紫","オレンジ","赤"];
+const items=["ハンカチ","小さなノート","温かい飲み物","お気に入りのペン","花の写真","鍵につける飾り","ミントの香り","丸いもの"];
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function show(){
+  const sun=sunday(weekOffset);
+  const sat=new Date(sun);sat.setDate(sat.getDate()+6);
+  const fmt=d=>(d.getMonth()+1)+"月"+d.getDate()+"日";
+  const seed=sun.getFullYear()*10000+(sun.getMonth()+1)*100+sun.getDate()+z*97+b*131;
+  const r=seedRand(seed);
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const score=()=>3+Math.floor(r()*3);
+  $("title").textContent=(weekOffset===0?"今週":"来週")+"の運勢<br>".replace("<br>","")+" "+Z[z][0]+"・"+B[b];
+  $("range").textContent=fmt(sun)+"（日）〜 "+fmt(sat)+"（土）";
+  const label=weekOffset===0?"▶▶ 来週の運勢を見る ◀◀":"◀◀ 今週の運勢に戻る ▶▶";
+  $("nextBtn").textContent=label;$("nextBtnTop").textContent=label;
+  $("weekly").innerHTML='<div class="card"><h2 style="margin-top:0">'+(weekOffset===0?"今週":"来週")+'全体の運勢</h2>'
+    +'<p>総合運 <span class="stars">'+stars(score())+'</span><br>'+pick(msgs)+'</p>'
+    +'<p>恋愛運 <span class="stars">'+stars(score())+'</span><br>'+pick(msgs)+'</p>'
+    +'<p>仕事・金運 <span class="stars">'+stars(score())+'</span><br>'+pick(msgs)+'</p>'
+    +'<p>健康運 <span class="stars">'+stars(score())+'</span><br>'+pick(msgs)+'</p>'
+    +'<p>🍀 ラッキーカラー：<b>'+pick(colors)+'</b><br>🎁 ラッキーアイテム：<b>'+pick(items)+'</b><br>📅 ラッキーデー：<b>'+["日","月","火","水","木","金","土"][Math.floor(r()*7)]+'曜日</b></p></div>';
+  let html="";const today=new Date();
+  for(let i=0;i<7;i++){const d=new Date(sun);d.setDate(d.getDate()+i);
+    const isToday=weekOffset===0&&d.toDateString()===today.toDateString();
+    html+='<div class="card"><b style="font-size:20px">'+fmt(d)+'（'+["日","月","火","水","木","金","土"][i]+'）</b> '+(isToday?'<span class="today">今日</span>':'')
+      +'<br><span class="stars">'+stars(score())+'</span><br>'+pick(dayMsgs)+'<br>ラッキーカラー：'+pick(colors)+'</div>';}
+  $("days").innerHTML=html;
+  window.scrollTo(0,0);
+}
+$("goBtn").onclick=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({z:z,b:b}))}catch(e){}weekOffset=0;$("choose").classList.add("hidden");$("result").classList.remove("hidden");$("nextBtn").classList.remove("hidden");show()};
+function toggle(){weekOffset=weekOffset===0?1:0;show()}
+$("nextBtn").onclick=toggle;$("nextBtnTop").onclick=toggle;
+$("backBtn").onclick=()=>{applySaved(loadSaved());$("result").classList.add("hidden");$("nextBtn").classList.add("hidden");$("choose").classList.remove("hidden");window.scrollTo(0,0)};
+(function(){const s=loadSaved();if(!s)return;applySaved(s);weekOffset=0;$("choose").classList.add("hidden");$("result").classList.remove("hidden");$("nextBtn").classList.remove("hidden");show()})();
+</script></body></html>
